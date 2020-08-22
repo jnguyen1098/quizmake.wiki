@@ -3,7 +3,6 @@
 **Quizmake**
 * [[How to Install]]
 * [[Quick Start]]
-* [[Examples]]
 * [[Changelog]]
 * [[FAQ]]
 
@@ -15,3 +14,6 @@
 **Running Quizmake**
 * [[Preview Mode]]
 * [[Moodle Export Mode (GIFT)]]
+
+**Examples**
+* [[Creating a Number and Then a Larger One]]
