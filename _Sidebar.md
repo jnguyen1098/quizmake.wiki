@@ -16,4 +16,5 @@
 * [[Moodle Export Mode (GIFT)]]
 
 **Examples**
+* [[Basic String Randomization]]
 * [[Creating a Number and Then a Larger One]]
