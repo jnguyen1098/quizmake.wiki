@@ -18,3 +18,4 @@
 **Examples**
 * [[Basic String Randomization]]
 * [[Creating a Number and Then a Larger One]]
+* [[Creating a Single-Digit Number and Then a Larger One]]
