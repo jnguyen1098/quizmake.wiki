@@ -34,7 +34,7 @@ Incorrect.
 ```
 File `var` contains random variable names. Because we use the name of the variable in the question's first line and the actual variable declaration, we must save it using a number. In this case, I used `{var1}`.
 
-An example of `var` that uses common dummy variable names.
+An example of `var` that uses common dummy variable names:
 ```
 foo
 bar
