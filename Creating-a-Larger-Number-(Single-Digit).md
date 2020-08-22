@@ -9,7 +9,6 @@ File `first_half`:
 2
 3
 4
-
 ```
 
 File `second_half`:
