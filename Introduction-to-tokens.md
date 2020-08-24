@@ -1,8 +1,24 @@
-Examine the question `What's wrong with this program? int x = "The cat ran away";`. The error is that a string is being assigned to the `int` `x`, which doesn't support strings. Because the answer doesn't change regardless of the string, we can abstract away and randomize the string. What you can abstract away depends entirely on your questions, but for this example, it would be a good idea to create a token file that can abstract away the string.
+Examine the question
 
-The file name must only consist of characters, though the actual file's contents can consist of anything.
+```
+What's wrong with this?
 
-Assuming we continue the earlier example and create the file `string` inside `my_tokens`, if we wanted to create 10 random strings to choose from, we would put this in the file:
+int x = "The cat ran away";
+```
+
+The error is that a string is being assigned to the `int` `x`, which doesn't support strings. Because the answer doesn't change regardless of the string, we can abstract away and randomize the string. What you can abstract away depends entirely on your questions, but for this example, it would be a good idea to create a token file that can abstract away the string.
+
+Token files are put into their own folder (recalling that in order to execute quizmake, one needs a questions and tokens folder). Each token file must only consist of alphabetic characters. Each potential token must only exist on a line.
+
+For example, one could create a token file for:
+
+* variables — where the name of a variable doesn't matter in a question
+
+* numbers — where the numeric value of something doesn't matter
+
+* strings — where the contents of a string don't matter (this example)
+
+Going back to our example, let's abstract away the string and create a file that's just called `string`. Within this file, on each line, will be random quotes. For example:
 
 ```
 Tiggers don't like honey.
@@ -19,20 +35,23 @@ I was a great dreamer of day dreams.
 
 ### Calling a Random Token
 
-Every time you want to substitute a random token, you include the name of the token file (from your tokens folder) in square brackets `{` `}`.
+Every time you want to substitute a random token from the token file, you include the name of the token file (from your tokens folder) in square brackets `{` `}`.
 
-Let's make this question a little more cheat-proof:
+Let's make the earlier question a little more cheat-proof. Recall:
+
+```
+What's wrong with this?
+
+int x = "The cat ran away";
+```
+
+we can convert this to a multiple-choice question as follows:
+
 ```
 [multiple_choice]
-What is wrong with this program?
+What's wrong with this?
 
-#include <stdio.h>
-
-int main(void)
-{
-    int x = "Hello world!";
-    return 0;
-}
+int x = "The cat ran away";
 [answer]
 The programmer attempts to assign a string to an integer, which isn't allowed.
 The integer should be named something else.
@@ -47,6 +66,7 @@ There is something wrong with this program.
 ```
 
 Now, looking back, recall that we made the file `string` located in `my_tokens`, containing this:
+
 ```
 Tiggers don't like honey.
 It's sort of my job to feel good.
@@ -60,7 +80,7 @@ Loneliness is the ultimate poverty.
 I was a great dreamer of day dreams.
 ```
 
-In order to abstract away the string using the file `string`, we would have to rewrite the question as follows:
+In order to replace any instance of a string with any line from the `string` file, one would need to modify the question to replace `The cat ran away` with `{string}`:
 
 ```
 [multiple_choice]
@@ -86,7 +106,7 @@ There is something wrong with this program.
 
 ```
 
-Because there is a token file `string`, every time quizmake is run, it will pull in a random string from that file and substitute `{string}` with it.
+Because there is a token file `string`, every time quizmake is run, it will pull in a random string from that file and substitute `{string}` with it, and the answer stays the same as the string itself doesn't matter.
 
 ### Calling a Token and Storing it
 
@@ -107,7 +127,7 @@ Incorrect
 
 ```
 
-Running this would result in three random strings. To store your random tokens, affix a number to the end of the token call:
+Running this would result in four random strings: two in the question section and two in the answer section. In order to keep track of what random string is actually chosen, affix a number to the end of the token.
 
 ```
 [multiple_choice]
@@ -123,11 +143,9 @@ Correct
 Incorrect
 
 ```
-When `{string1}` is first called, a string is created and stored under index `1`. So when you call `{string1}` again, it will just give you that stored string. Likewise with `{string2}. Numbers don't have to be consecutive.
+When `{string1}` is first called, a string is created and stored internally under index `1`. So when you call `{string1}` again, it will just give you that stored string rather than pulling another random string. Likewise with `{string2}. Numbers don't have to be consecutive.
 
-Do note that while replacement occurs when you don't use numbers, replacement does not occur when you store the tokens using a number. When a token is not "replaced", it does not occur more than one after it is substituted. This is to make questions deterministic as some questions that rely on storing tokens would break if you could get the same string when using multiple numbers. This means for a 3 line file, calling `{string4}`, `{string234}`, `{string23}`, and `{string70}' would cause a program exception (crash) as there are no more lines in the file to substitute (it doesn't matter what the numbers are — just the fact that four token substitutions were attempted).
-
-These means of replacement only operate on the lines of the file themselves though. Not the content. So, to bypass this partially, one could just make duplicate identical lines within a token file.
+Do note that while replacement occurs when you do `{string}`, it doesn't occur when you store the result by using a number (e.g. `{string1}, `{string20}`, etc.). What this means is you can call `{string}` an infinite amount of times and it will continually give you a random string in the file, but you can't create more than 10 unique fixed tokens (`{string1}`, `{string2}`, ... `{string10}`, `{string11}`), as every time you do this, it takes it away from the file for good (just for runtime. The files aren't changed). This is to reduce inconsistencies.
 
 Another example. Assume we have a token file `string` (same as above) and a token file `var` (which is just random variable names).
 ```
