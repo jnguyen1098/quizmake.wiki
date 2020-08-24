@@ -11,7 +11,7 @@
 
 **Running Quizmake**
 * [[Preview Mode]]
-* [[Moodle Export Mode (GIFT)]]
+* [[Working with Moodle]]
 
 **Examples**
 * [[Basic String Randomization]]
