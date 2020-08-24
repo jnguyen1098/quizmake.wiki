@@ -1,23 +1,5 @@
-There are pages explaining everything on this page in more detail.
+Hello! Welcome to the wiki. Quizmake is still a work-in-progress, but it is functional enough for most quizzes.
 
-## How the Program is Run
+For those who have read the pages and would like more examples, here is an example `questions` and `tokens` folder:
 
-You will need a questions folder and a tokens folder (explained below).
-
-* The **questions** folder contains your questions, each file representing a single question to be randomized. Currently multiple-question generation is not implemented, so to create multiple questions, one should duplicate the question files as a temporary workaround.
-
-* The **tokens** folder contains your tokens, which are the variables you are randomly substituting within the questions. Each file within the tokens folder must have an alphabetic name (i.e. `string`, `var`, `digit`).
-
-## Example Execution
-
-quizmake expects the first argument to be the tokens folder, and the second argument to be the questions folder. If your questions folder was `quiz2_questions` and your tokens folder was `my_tokens`, execution would be:
-
-```
->>> python3 -m quizmake my_tokens quiz2_questions
-```
-
-Doing this command parses all questions and outputs a preview of every file to the command-line. To actually export a moodle GIFT file, there is an export option. For example, to output a GIFT file called `output.txt` using the same set of questions and tokens, execution would be:
-
-```
->>> python3 -m quizmake my_tokens quiz2_questions --export-gift output.txt
-```
+https://drive.google.com/file/d/10YgQ4i-Q6pe9PXPHQlxF98UgGnglJsyf/view?usp=sharing
