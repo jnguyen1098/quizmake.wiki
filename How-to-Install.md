@@ -3,7 +3,7 @@ quizmake should be installed from PyPi using Pip3 (the name is `quizmake`).
 Typically, one installs using pip as follows:
 
 ```
->>> python3 -m pip install quizmake
+python3 -m pip install quizmake
 ```
 
 You need Python 3.7 or above.
