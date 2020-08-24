@@ -29,3 +29,5 @@ Then when you want to import your questions, you'd go to the import prompt and p
 Go to the question section, painstakingly select every question you've created for a single category, and then choose [MOVE TO>>>]:
 
 ![](https://i.imgur.com/GDH6ZdW.png)
+
+Due to time constraints, this and other features were not implemented. They will be, though.
