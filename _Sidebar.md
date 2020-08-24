@@ -8,7 +8,6 @@
 **Creating Questions**
 * [[Introduction to questions]]
 * [[Introduction to tokens]]
-* [[Creating token variables]]
 
 **Running Quizmake**
 * [[Preview Mode]]
