@@ -6,7 +6,7 @@
 * [[FAQ]]
 
 **Creating Questions**
-* [[Creating basic questions]]
+* [[Introduction to questions]]
 * [[Introduction to tokens]]
 * [[Creating token variables]]
 
