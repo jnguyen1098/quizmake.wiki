@@ -24,5 +24,5 @@ __main__.py: error: the following arguments are required: tokens, questions
 Alternatively, if you want to develop with it, you can use:
 
 ```
->>> pip3 install -e .
+pip3 install -e .
 ```
