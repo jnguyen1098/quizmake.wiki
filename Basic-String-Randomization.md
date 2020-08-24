@@ -27,5 +27,6 @@ Where
 * `string` is just random strings, and
 * `digit_non_zero` is just the digits (one per line) 1, 2, 3, 4, 5, 6, 7, 8, 9
 
-See [[Creating a Number and Then a Larger One]] for an explanation why the second variable will always be bigger than the first one.
+We see that `var2` is always larger than `var1`, so the second branch in the if statement will always execute. This means we can create a stored token `{string2}` that is recalled in the answer. As you can see, `{string2}` is first stored in the second half of the if statement, and is recalled in the first `[answer]` line, keeping in mind that the first `[answer]` line is always the right answer.
 
+See [[Creating a Number and Then a Larger One]] for an explanation why the second variable will always be bigger than the first one.
