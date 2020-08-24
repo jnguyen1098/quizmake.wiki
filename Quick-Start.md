@@ -1,12 +1,12 @@
-This only serves as a reminder/quick start. There are pages explaining everything on this page in more detail.
+There are pages explaining everything on this page in more detail.
 
 ## How the Program is Run
 
 You will need a questions folder and a tokens folder (explained below).
 
-* The **questions** folder contains your questions, each file representing a single question to be randomized.
+* The **questions** folder contains your questions, each file representing a single question to be randomized. Currently multiple-question generation is not implemented, so to create multiple questions, one should duplicate the question files as a temporary workaround.
 
-* The **tokens** folder contains your tokens, which are the variables you are randomly substituting within the questions.
+* The **tokens** folder contains your tokens, which are the variables you are randomly substituting within the questions. Each file within the tokens folder must have an alphabetic name (i.e. `string`, `var`, `digit`).
 
 ## Example Execution
 
@@ -16,7 +16,7 @@ quizmake expects the first argument to be the tokens folder, and the second argu
 >>> python3 -m quizmake my_tokens quiz2_questions
 ```
 
-and to export a Moodle GIFT file called `output.txt` using the same set of questions and tokens, execution would be:
+Doing this command parses all questions and outputs a preview of every file to the command-line. To actually export a moodle GIFT file, there is an export option. For example, to output a GIFT file called `output.txt` using the same set of questions and tokens, execution would be:
 
 ```
 >>> python3 -m quizmake my_tokens quiz2_questions --export-gift output.txt
@@ -24,10 +24,10 @@ and to export a Moodle GIFT file called `output.txt` using the same set of quest
 
 ## Question Types
 
-There are three types of questions supported by quizmake so far. Here is a quick rundown of the format for each (without randomization):
+Before randomization is discussed, it is important to derive an understanding of the three fundamental question types:
 
-### Multiple Choice
-Take this question for example:
+### Multiple Choice (by example)
+Here is an example multiple-choice question.
 ```
 What is missing from this program?
 
@@ -46,7 +46,7 @@ c.) The programmer should use mmap() or sbrk() instead of malloc()
 d.) Nothing is wrong
 ```
 
-The correct answer is a.). Now, to convert it to a quizmake question, we would create this text file and put it in the questions folder. If we go by the earlier example, we would put in `quiz2_questions`.
+The correct answer is a.). Now, to convert it to a quizmake question, we would have to represent this question in a slightly different format and put it in the questions folder. If we go by the example just given, we would put in `quiz2_questions` and it would look like this:
 
 ```
 [multiple_choice]
@@ -74,11 +74,11 @@ There is something wrong.
 ```
 Notes:
 
-* All multiple-choice questions must have `[multiple_choice]`, `[answer]`, and `[feedback]` headers.
+* All multiple-choice questions must have the required sections/headers (`[multiple_choice]`, `[answer]`, and `[feedback]`).
 
 * The first line in the `[answer]` section is the correct answer.
 
-* Each feedback line corresponds to the answer line above it (first feedback line = first answer line, second = second, etc.)
+* Each feedback line is matched up with the corresponding answer line above it (first feedback line is matched with the first answer line, etc.)
 
 * There must not be be a blank line before `[answer]` (bug, will be fixed).
 
@@ -103,9 +103,7 @@ University of Guelph
 ```
 Notes:
 
-* You need the `[short_answer]` and `[answer]` sections
-
-* Moodle disallows feedback for short answer questions
+* You need the required sections (`[short_answer]` and `[answer]`)
 
 * There must not be a blank line before `[answer]` (bug, will be fixed).
 
@@ -144,11 +142,11 @@ math.h
 ```
 Notes:
 
-* You need all sections, and the number of `[left_match]` must (obviously) match the number of `[right_match]`
+* You need all sections (`[matching]`, `[left_match]`, `[right_match]`)
 
-* Moodle disallows feedback for this type of question
+* The number of `[left_match]` must (obviously) match the number of `[right_match]`
 
-* There must not be a blank line before `[left_match]` or `[right_match]`
+* There must not be a blank line before `[left_match]` or `[right_match]` (but, will be fixed)
 
 * Lines cannot start with the left square bracket `[` (parser bug, will be fixed).
 
