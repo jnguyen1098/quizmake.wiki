@@ -1,1 +1,3 @@
-Welcome to the quizmake wiki! Make yourself at home!!!
+Welcome to the wiki.
+
+There is a [[Quick Start]] page to recap what you already know, or for those who wish to quickly get into using quizmake.
