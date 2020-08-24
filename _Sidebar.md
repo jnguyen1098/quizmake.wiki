@@ -2,7 +2,6 @@
 
 **Quizmake**
 * [[How to Install]]
-* [[Quick Start]]
 * [[Changelog]]
 * [[FAQ]]
 
