@@ -145,7 +145,7 @@ Incorrect
 ```
 When `{string1}` is first called, a string is created and stored internally under index `1`. So when you call `{string1}` again, it will just give you that stored string rather than pulling another random string. Likewise with `{string2}. Numbers don't have to be consecutive.
 
-Do note that while replacement occurs when you do `{string}`, it doesn't occur when you store the result by using a number (e.g. `{string1}, `{string20}`, etc.). What this means is you can call `{string}` an infinite amount of times and it will continually give you a random string in the file, but you can't create more than 10 unique fixed tokens (`{string1}`, `{string2}`, ... `{string10}`, `{string11}`), as every time you do this, it takes it away from the file for good (just for runtime. The files aren't changed). This is to reduce inconsistencies.
+Do note that while replacement occurs when you do `{string}`, it doesn't occur when you store the result by using a number (e.g. `{string1}`, `{string20}`, etc.). What this means is you can call `{string}` an infinite amount of times and it will continually give you a random string in the file, but you can't create more than 10 unique fixed tokens (`{string1}`, `{string2}`, ... `{string10}`, `{string11}`), as every time you do this, it takes it away from the file for good (just for runtime. The files aren't changed). This is to reduce inconsistencies in questions.
 
 Another example. Assume we have a token file `string` (same as above) and a token file `var` (which is just random variable names).
 ```
